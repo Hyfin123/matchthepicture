@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbers Kosovo – Berberëria Premium</title>
+  <meta name="description" content="Berberëria premium në Kosovë – prerje flokësh, rregullim mjekre dhe shërbime estetike për burra." />
+  <style>
+    /* ── reset & tokens ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold:  #c9a84c;
+      --gold2: #e8c96e;
+      --dark:  #0d0d0d;
+      --dark2: #181818;
+      --dark3: #222;
+      --card:  #1a1a1a;
+      --text:  #f0ede6;
+      --muted: #9a9080;
+      --line:  rgba(201,168,76,.25);
+      --radius: 12px;
+      --max: 1140px;
+      --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── utility ── */
+    .container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    .gold { color: var(--gold); }
+    .btn {
+      display: inline-block;
+      padding: 14px 34px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: .95rem;
+      letter-spacing: .06em;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,.35); }
+    .btn-gold  { background: var(--gold); color: #0d0d0d; }
+    .btn-ghost { border: 2px solid var(--gold); color: var(--gold); }
+    .section-label {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      color: var(--muted);
+      max-width: 540px;
+      font-size: 1.02rem;
+    }
+    .divider {
+      width: 56px; height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 20px 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 18px 0;
+      background: rgba(13,13,13,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      transition: padding .3s;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo .scissors {
+      font-size: 1.5rem;
+    }
+    .nav-logo span {
+      font-size: 1.25rem; font-weight: 800; letter-spacing: .04em;
+    }
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      font-size: .9rem; font-weight: 600; letter-spacing: .04em;
+      color: var(--muted);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { white-space: nowrap; }
+
+    /* hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: .3s; }
+    #menu-toggle { display: none; }
+    #menu-toggle:checked ~ .nav-links { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--dark2); padding: 24px 28px; gap: 20px; border-bottom: 1px solid var(--line); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 110px 0 80px;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,168,76,.08) 0%, transparent 65%),
+        linear-gradient(160deg, #0d0d0d 0%, #151007 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(
+        90deg, rgba(201,168,76,.04) 0 1px, transparent 1px 80px
+      ),
+      repeating-linear-gradient(
+        0deg, rgba(201,168,76,.04) 0 1px, transparent 1px 80px
+      );
+    }
+    .hero-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+      position: relative;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,168,76,.12); border: 1px solid var(--line);
+      padding: 6px 16px; border-radius: 40px;
+      font-size: .78rem; font-weight: 700; letter-spacing: .14em;
+      color: var(--gold); margin-bottom: 24px; text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 900; line-height: 1.1;
+      margin-bottom: 22px;
+    }
+    .hero h1 em { font-style: normal; color: var(--gold); }
+    .hero-desc {
+      color: var(--muted); font-size: 1.1rem; max-width: 460px; margin-bottom: 36px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex; gap: 36px; margin-top: 52px; padding-top: 36px;
+      border-top: 1px solid var(--line);
+    }
+    .stat-num { font-size: 2rem; font-weight: 900; color: var(--gold); line-height: 1; }
+    .stat-lab { font-size: .8rem; color: var(--muted); margin-top: 4px; }
+
+    /* hero visual */
+    .hero-visual {
+      display: flex; justify-content: center; align-items: center;
+    }
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 40px 36px;
+      width: 100%; max-width: 400px;
+      box-shadow: 0 32px 80px rgba(0,0,0,.6);
+      position: relative;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute; top: -1px; left: 20%; right: 20%; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius: 0 0 4px 4px;
+    }
+    .barber-icon {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      border-radius: 50%; margin: 0 auto 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.4rem;
+    }
+    .hero-card h3 { text-align: center; font-size: 1.2rem; margin-bottom: 6px; }
+    .hero-card p { text-align: center; color: var(--muted); font-size: .9rem; margin-bottom: 28px; }
+    .service-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .pill {
+      background: rgba(201,168,76,.1); border: 1px solid var(--line);
+      color: var(--gold); font-size: .78rem; font-weight: 700;
+      padding: 5px 14px; border-radius: 40px;
+    }
+    .open-badge {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.25);
+      padding: 10px 16px; border-radius: var(--radius); margin-top: 24px;
+    }
+    .open-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; flex-shrink: 0; animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+    .open-badge span { font-size: .85rem; color: #86efac; font-weight: 600; }
+
+    /* ── SERVICES ── */
+    .services { padding: 100px 0; background: var(--dark2); }
+    .services-head { text-align: center; margin-bottom: 60px; }
+    .services-head .section-sub { margin: 0 auto; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      transition: transform .25s, border-color .25s, box-shadow .25s;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 20px 50px rgba(201,168,76,.12);
+    }
+    .service-icon {
+      width: 58px; height: 58px;
+      background: rgba(201,168,76,.12);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem; margin-bottom: 20px;
+    }
+    .service-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+    .service-card p { color: var(--muted); font-size: .9rem; margin-bottom: 20px; }
+    .service-price {
+      font-size: 1.4rem; font-weight: 900; color: var(--gold);
+    }
+    .service-price span { font-size: .8rem; font-weight: 500; color: var(--muted); }
+
+    /* ── WHY US ── */
+    .why { padding: 100px 0; }
+    .why-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .why-features { margin-top: 40px; display: flex; flex-direction: column; gap: 28px; }
+    .feature { display: flex; gap: 18px; }
+    .feature-icon {
+      flex-shrink: 0; width: 48px; height: 48px;
+      background: rgba(201,168,76,.1); border: 1px solid var(--line);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+    }
+    .feature-text h4 { font-size: 1rem; font-weight: 700; margin-bottom: 5px; }
+    .feature-text p { font-size: .88rem; color: var(--muted); }
+
+    .why-visual {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    .why-box {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 28px 22px;
+      text-align: center;
+    }
+    .why-box:first-child { grid-column: span 2; }
+    .why-box .big { font-size: 2.6rem; font-weight: 900; color: var(--gold); }
+    .why-box .lbl { font-size: .82rem; color: var(--muted); margin-top: 4px; }
+    .why-box .icon { font-size: 2rem; margin-bottom: 10px; }
+
+    /* ── GALLERY ── */
+    .gallery { padding: 100px 0; background: var(--dark2); }
+    .gallery-head { text-align: center; margin-bottom: 50px; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 16px;
+    }
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-item:first-child { grid-row: span 2; }
+    .gallery-placeholder {
+      background: var(--card);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 30px; min-height: 200px; gap: 10px;
+    }
+    .gallery-placeholder .gi { font-size: 3rem; }
+    .gallery-placeholder p { font-size: .85rem; color: var(--muted); text-align: center; }
+    .gallery-item:first-child .gallery-placeholder { min-height: 416px; }
+    .gallery-item::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.7) 0%, transparent 50%);
+      opacity: 0; transition: opacity .3s;
+    }
+    .gallery-item:hover::after { opacity: 1; }
+
+    /* ── PRICING ── */
+    .pricing { padding: 100px 0; }
+    .pricing-head { text-align: center; margin-bottom: 60px; }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px;
+      max-width: 960px; margin: 0 auto;
+    }
+    .price-card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 20px; padding: 42px 34px;
+      transition: transform .25s, border-color .25s;
+      position: relative;
+    }
+    .price-card.featured {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold), 0 24px 60px rgba(201,168,76,.15);
+    }
+    .price-card:hover { transform: translateY(-4px); }
+    .price-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--gold); color: #0d0d0d;
+      font-size: .72rem; font-weight: 800; letter-spacing: .12em;
+      padding: 5px 18px; border-radius: 40px; white-space: nowrap;
+    }
+    .price-card h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; }
+    .price-card .price-amount {
+      font-size: 2.8rem; font-weight: 900; color: var(--gold); line-height: 1; margin: 18px 0;
+    }
+    .price-card .price-amount sup { font-size: 1.2rem; vertical-align: super; }
+    .price-card .price-amount sub { font-size: .85rem; color: var(--muted); }
+    .price-card p { color: var(--muted); font-size: .88rem; margin-bottom: 28px; }
+    .price-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .price-list li { display: flex; align-items: center; gap: 10px; font-size: .9rem; }
+    .price-list li::before { content: '✓'; color: var(--gold); font-weight: 900; }
+    .price-list li.off { color: var(--muted); }
+    .price-list li.off::before { content: '×'; color: var(--muted); }
+
+    /* ── TEAM ── */
+    .team { padding: 100px 0; background: var(--dark2); }
+    .team-head { text-align: center; margin-bottom: 60px; }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+    .team-card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 20px; padding: 36px 24px; text-align: center;
+      transition: transform .25s, border-color .25s;
+    }
+    .team-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .team-avatar {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem; margin: 0 auto 18px;
+    }
+    .team-card h4 { font-size: 1.1rem; font-weight: 800; margin-bottom: 5px; }
+    .team-card .role { color: var(--gold); font-size: .82rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px; }
+    .team-card p { color: var(--muted); font-size: .88rem; }
+    .stars { color: var(--gold); font-size: 1rem; margin-top: 14px; letter-spacing: 2px; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { padding: 100px 0; }
+    .test-head { text-align: center; margin-bottom: 60px; }
+    .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .test-card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 32px 28px;
+    }
+    .test-quote { font-size: 1.7rem; color: var(--gold); line-height: 1; margin-bottom: 16px; }
+    .test-card p { font-size: .95rem; color: var(--muted); line-height: 1.7; margin-bottom: 24px; font-style: italic; }
+    .test-author { display: flex; align-items: center; gap: 12px; }
+    .test-ava {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #6b4f0f);
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+    }
+    .test-name { font-weight: 700; font-size: .9rem; }
+    .test-loc { font-size: .78rem; color: var(--muted); }
+
+    /* ── BOOKING ── */
+    .booking {
+      padding: 100px 0; background: var(--dark2);
+    }
+    .booking-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; }
+    .booking-info h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 900; margin-bottom: 16px; }
+    .booking-info p { color: var(--muted); margin-bottom: 36px; }
+    .hours-list { display: flex; flex-direction: column; gap: 0; }
+    .hour-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 13px 0; border-bottom: 1px solid var(--line); font-size: .9rem;
+    }
+    .hour-row:last-child { border-bottom: none; }
+    .hour-row .day { color: var(--muted); }
+    .hour-row .time { font-weight: 700; }
+    .hour-row .time.closed { color: var(--muted); font-style: italic; }
+    .hour-row.today .day { color: var(--gold); font-weight: 700; }
+    .hour-row.today .time { color: var(--gold); }
+
+    .booking-form {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 20px; padding: 38px 34px;
+    }
+    .booking-form h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 24px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: .82rem; font-weight: 700; color: var(--muted);
+      letter-spacing: .08em; text-transform: uppercase; margin-bottom: 7px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 13px 16px;
+      background: var(--dark3); border: 1px solid var(--line);
+      border-radius: var(--radius); color: var(--text);
+      font-family: var(--font); font-size: .95rem;
+      transition: border-color .2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group select option { background: var(--dark3); }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    /* ── MAP / LOCATION ── */
+    .location { padding: 100px 0; }
+    .location-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .location-map {
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--line); height: 380px;
+      background: var(--card);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 14px;
+    }
+    .map-icon { font-size: 4rem; }
+    .map-label { color: var(--muted); font-size: .9rem; text-align: center; }
+    .contact-items { display: flex; flex-direction: column; gap: 20px; margin-top: 40px; }
+    .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+    .contact-ico {
+      flex-shrink: 0; width: 46px; height: 46px;
+      background: rgba(201,168,76,.1); border: 1px solid var(--line);
+      border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+    }
+    .contact-item h5 { font-size: .82rem; color: var(--muted); margin-bottom: 3px; text-transform: uppercase; letter-spacing: .08em; }
+    .contact-item p { font-size: .95rem; font-weight: 600; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark2); border-top: 1px solid var(--line);
+      padding: 60px 0 28px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px;
+    }
+    .footer-brand .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .footer-brand .logo span { font-size: 1.2rem; font-weight: 800; }
+    .footer-brand p { color: var(--muted); font-size: .9rem; max-width: 280px; line-height: 1.7; }
+    .footer-socials { display: flex; gap: 12px; margin-top: 22px; }
+    .social-btn {
+      width: 38px; height: 38px;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; transition: border-color .2s, background .2s;
+    }
+    .social-btn:hover { border-color: var(--gold); background: rgba(201,168,76,.1); }
+    .footer-col h4 { font-size: .9rem; font-weight: 800; margin-bottom: 18px; letter-spacing: .06em; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { color: var(--muted); font-size: .88rem; transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid var(--line); padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { color: var(--muted); font-size: .82rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-inner, .why-inner, .booking-inner, .location-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item:first-child { grid-row: auto; }
+    }
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .why-visual { grid-template-columns: 1fr; }
+      .why-box:first-child { grid-column: auto; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="scissors">✂</span>
+        <span>Barbers <span class="gold">Kosovo</span></span>
+      </a>
+      <input type="checkbox" id="menu-toggle" />
+      <ul class="nav-links">
+        <li><a href="#sherbime">Shërbimet</a></li>
+        <li><a href="#ekipi">Ekipi</a></li>
+        <li><a href="#cmime">Çmimet</a></li>
+        <li><a href="#rezervo">Rezervo</a></li>
+        <li><a href="#kontakt">Kontakti</a></li>
+      </ul>
+      <label for="menu-toggle" class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </label>
+      <a href="#rezervo" class="btn btn-gold nav-cta">Rezervo Tani</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span>✂</span> Berberëria Premium — Prishtinë, Kosovë
+        </div>
+        <h1>Stili Juaj.<br /><em>Personaliteti Juaj.</em></h1>
+        <p class="hero-desc">
+          Berberëria nr.1 në Kosovë — prerje flokësh profesionale, rregullim mjekre dhe trajtim lëkure për burra. Eksperiencë luksoze me çmime të arsyeshme.
+        </p>
+        <div class="hero-actions">
+          <a href="#rezervo" class="btn btn-gold">Rezervo Takimin</a>
+          <a href="#sherbime" class="btn btn-ghost">Shiko Shërbimet</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">2,500+</div>
+            <div class="stat-lab">Klientë të Kënaqur</div>
+          </div>
+          <div>
+            <div class="stat-num">8+</div>
+            <div class="stat-lab">Vite Eksperiencë</div>
+          </div>
+          <div>
+            <div class="stat-num">5★</div>
+            <div class="stat-lab">Vlerësim Mesatar</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="barber-icon">✂</div>
+          <h3>Barbers Kosovo</h3>
+          <p>Berberëria Premium e Prishtinës</p>
+          <div class="service-pills">
+            <span class="pill">Prerje Flokësh</span>
+            <span class="pill">Mjekra</span>
+            <span class="pill">Rruajtje</span>
+            <span class="pill">Trajtim</span>
+          </div>
+          <div class="open-badge">
+            <div class="open-dot"></div>
+            <span>Hapur tani &nbsp;·&nbsp; E Hënë – E Shtunë &nbsp;9:00 – 21:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SERVICES ══════════ -->
+<section class="services" id="sherbime">
+  <div class="container">
+    <div class="services-head">
+      <span class="section-label">Shërbimet Tona</span>
+      <h2 class="section-title">Çfarë Ofrojmë</h2>
+      <p class="section-sub">Çdo shërbim realizohet nga berberë me eksperiencë, duke përdorur mjete dhe produkte cilësore.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">✂</div>
+        <h3>Prerje Klasike</h3>
+        <p>Prerje e plotë e flokëve me stilizim final sipas dëshirës tuaj. Përfshihet larja dhe tharësi.</p>
+        <div class="service-price">€5 <span>/ vizitë</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🪒</div>
+        <h3>Rregullim Mjekre</h3>
+        <p>Formëzim dhe rregullim profesional i mjekrës me brisk tradicionol dhe vajra natyrale.</p>
+        <div class="service-price">€4 <span>/ vizitë</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💈</div>
+        <h3>Prerje + Mjekra</h3>
+        <p>Paketa e plotë — prerje flokësh dhe rregullim mjekre me ofertë të veçantë çmimi.</p>
+        <div class="service-price">€8 <span>/ vizitë</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🫧</div>
+        <h3>Rruajtje Tradicionale</h3>
+        <p>Rruajtje me brisk me shkumë të nxehtë — eksperiencë autentike berberërie.</p>
+        <div class="service-price">€5 <span>/ vizitë</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🧴</div>
+        <h3>Trajtim Lëkure</h3>
+        <p>Maskë fytyre dhe trajtim hidratues për lëkurë të shëndetshme dhe të pastër.</p>
+        <div class="service-price">€7 <span>/ vizitë</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">👦</div>
+        <h3>Prerje për Fëmijë</h3>
+        <p>Prerje e butë dhe e shpejtë për fëmijë deri 12 vjeç, me durim dhe buzëqeshje.</p>
+        <div class="service-price">€3 <span>/ vizitë</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WHY US ══════════ -->
+<section class="why">
+  <div class="container">
+    <div class="why-inner">
+      <div>
+        <span class="section-label">Pse Ne</span>
+        <h2 class="section-title">Cilësia Që Meriton<br /><span class="gold">Çdo Burrë</span></h2>
+        <div class="divider"></div>
+        <p class="section-sub">Jemi krenarë me shërbimin tonë dhe çdo klient që del nga dera jonë duhet të ndihet i vetëdijshëm.</p>
+        <div class="why-features">
+          <div class="feature">
+            <div class="feature-icon">🏆</div>
+            <div class="feature-text">
+              <h4>Berberë të Certifikuar</h4>
+              <p>Stafi ynë ka trajnime ndërkombëtare dhe mbi 8 vite eksperiencë në industri.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🌿</div>
+            <div class="feature-text">
+              <h4>Produkte Premium</h4>
+              <p>Përdorim vetëm produkte natyrale dhe të cilësisë së lartë për shëndetin e flokëve.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🕐</div>
+            <div class="feature-text">
+              <h4>Shërbim i Shpejtë</h4>
+              <p>Respektojmë kohën tuaj — pa pritje të gjata falë sistemit tonë të rezervimeve.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">✨</div>
+            <div class="feature-text">
+              <h4>Ambient Komod</h4>
+              <p>Salon modern, i pastër dhe i mirëpajisur me muzikë të këndshme dhe atmosferë relaksuese.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-visual">
+        <div class="why-box">
+          <div class="icon">💈</div>
+          <div class="big">2,500+</div>
+          <div class="lbl">Klientë të Shërbyer</div>
+        </div>
+        <div class="why-box">
+          <div class="icon">⭐</div>
+          <div class="big">4.9</div>
+          <div class="lbl">Vlerësim Google</div>
+        </div>
+        <div class="why-box">
+          <div class="icon">✂</div>
+          <div class="big">8+</div>
+          <div class="lbl">Vite në Treg</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ GALLERY ══════════ -->
+<section class="gallery" id="punime">
+  <div class="container">
+    <div class="gallery-head">
+      <span class="section-label">Punimet Tona</span>
+      <h2 class="section-title">Stile Që Flasin</h2>
+      <p class="section-sub" style="margin:0 auto;">Çdo prerje është një vepër artì. Shikoni disa nga punimet tona të fundit.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <span class="gi">✂</span>
+          <p>Prerje Klasike me<br/>Fade të Hollë</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <span class="gi">🪒</span>
+          <p>Mjekra e Stilizuar</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <span class="gi">💈</span>
+          <p>Skin Fade Modern</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <span class="gi">👑</span>
+          <p>Stili Premium</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <span class="gi">🎨</span>
+          <p>Prerje Kreative</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PRICING ══════════ -->
+<section class="pricing" id="cmime">
+  <div class="container">
+    <div class="pricing-head">
+      <span class="section-label">Çmimet</span>
+      <h2 class="section-title">Transparencë të Plotë</h2>
+      <p class="section-sub" style="margin:0 auto;">Çmime të ndershme pa surpriza. Cilësi e lartë me çmim të arritshëm.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Bazik</h3>
+        <p>Për klientin e thjeshtë</p>
+        <div class="price-amount"><sup>€</sup>5</div>
+        <ul class="price-list">
+          <li>Prerje klasike flokësh</li>
+          <li>Finisim me makina</li>
+          <li>Styling bazik</li>
+          <li class="off">Rregullim mjekre</li>
+          <li class="off">Trajtim lëkure</li>
+        </ul>
+        <a href="#rezervo" class="btn btn-ghost" style="width:100%;text-align:center;">Rezervo</a>
+      </div>
+      <div class="price-card featured">
+        <span class="price-badge">MË POPULLORJA</span>
+        <h3>Premium</h3>
+        <p>Paketa e plotë</p>
+        <div class="price-amount"><sup>€</sup>8</div>
+        <ul class="price-list">
+          <li>Prerje klasike flokësh</li>
+          <li>Rregullim mjekre</li>
+          <li>Rruajtje me shkumë</li>
+          <li>Styling profesional</li>
+          <li class="off">Maskë fytyre</li>
+        </ul>
+        <a href="#rezervo" class="btn btn-gold" style="width:100%;text-align:center;">Rezervo</a>
+      </div>
+      <div class="price-card">
+        <h3>Luksi</h3>
+        <p>Eksperienca totale</p>
+        <div class="price-amount"><sup>€</sup>14</div>
+        <ul class="price-list">
+          <li>Prerje + Mjekra</li>
+          <li>Rruajtje tradicionale</li>
+          <li>Maskë fytyre</li>
+          <li>Trajtim lëkure</li>
+          <li>Pije e mirëpritur</li>
+        </ul>
+        <a href="#rezervo" class="btn btn-ghost" style="width:100%;text-align:center;">Rezervo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TEAM ══════════ -->
+<section class="team" id="ekipi">
+  <div class="container">
+    <div class="team-head">
+      <span class="section-label">Ekipi Ynë</span>
+      <h2 class="section-title">Berberët Ekspertë</h2>
+      <p class="section-sub" style="margin:0 auto;">Njerëzit pas gërsoreve — pasioni dhe profesionalizmi i tyre e bëjnë diferencën.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">👨‍🦱</div>
+        <h4>Artan Krasniqi</h4>
+        <div class="role">Master Berber</div>
+        <p>Mbi 10 vite eksperiencë, specialist i fade dhe prerje klasike. Trajnuar në Milano, Itali.</p>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👨‍🦳</div>
+        <h4>Blerim Musliu</h4>
+        <div class="role">Specialist Mjekre</div>
+        <p>Ekspert i stilizimit dhe rruajtjes tradicionale. Çdo mjekër e kthehet në vepër arti.</p>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👨‍🦰</div>
+        <h4>Liridon Berisha</h4>
+        <div class="role">Berber i Ri</div>
+        <p>I ri, dinamik dhe i apasionuar me stilet moderne. Specialist i skin fade dhe dizajn kreativ.</p>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TESTIMONIALS ══════════ -->
+<section class="testimonials">
+  <div class="container">
+    <div class="test-head">
+      <span class="section-label">Klientët Flasin</span>
+      <h2 class="section-title">Çfarë Thonë Klientët Tanë</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-quote">"</div>
+        <p>Shërbimi më i mirë në Prishtinë, pa dyshim! Artan di saktësisht çfarë ti duhet, madje pa e thënë. Ambiente i pastër dhe atmosferë fantastike.</p>
+        <div class="test-author">
+          <div class="test-ava">A</div>
+          <div>
+            <div class="test-name">Agon Hoxha</div>
+            <div class="test-loc">Prishtinë ★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-quote">"</div>
+        <p>Kam provuar shumë berberëri në Kosovë por ky vend ka diçka të veçantë. Blerim është maestro i mjekrës — del ndryshe çdo herë!</p>
+        <div class="test-author">
+          <div class="test-ava">B</div>
+          <div>
+            <div class="test-name">Besnik Shala</div>
+            <div class="test-loc">Ferizaj ★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-quote">"</div>
+        <p>Çmimet janë shumë të arsyeshme për cilësinë që ofrojnë. Sistemin e rezervimit online e gjet shumë praktik. Rekomandohet!</p>
+        <div class="test-author">
+          <div class="test-ava">F</div>
+          <div>
+            <div class="test-name">Flamur Gashi</div>
+            <div class="test-loc">Prizren ★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ BOOKING ══════════ -->
+<section class="booking" id="rezervo">
+  <div class="container">
+    <div class="booking-inner">
+      <div class="booking-info">
+        <span class="section-label">Rezervimi</span>
+        <h2>Rezervo <span class="gold">Takimin</span><br />Tënd Sot</h2>
+        <div class="divider"></div>
+        <p>Plotëso formularin dhe do të konfirmojmë takimin tënd brenda disa minutash. Nuk kemi fatura surprizë.</p>
+
+        <div class="hours-list">
+          <div class="hour-row">
+            <span class="day">E Hënë</span>
+            <span class="time">09:00 – 21:00</span>
+          </div>
+          <div class="hour-row">
+            <span class="day">E Martë</span>
+            <span class="time">09:00 – 21:00</span>
+          </div>
+          <div class="hour-row">
+            <span class="day">E Mërkurë</span>
+            <span class="time">09:00 – 21:00</span>
+          </div>
+          <div class="hour-row today">
+            <span class="day">E Enjte ← Sot</span>
+            <span class="time">09:00 – 21:00</span>
+          </div>
+          <div class="hour-row">
+            <span class="day">E Premte</span>
+            <span class="time">09:00 – 22:00</span>
+          </div>
+          <div class="hour-row">
+            <span class="day">E Shtunë</span>
+            <span class="time">09:00 – 22:00</span>
+          </div>
+          <div class="hour-row">
+            <span class="day">E Diel</span>
+            <span class="time closed">Mbyllur</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-form">
+        <h3>📅 Forma e Rezervimit</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Emri</label>
+            <input type="text" id="name" placeholder="Emri juaj" />
+          </div>
+          <div class="form-group">
+            <label for="phone">Telefoni</label>
+            <input type="tel" id="phone" placeholder="+383 4X XXX XXX" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="service">Shërbimi</label>
+          <select id="service">
+            <option value="">— Zgjidhni shërbimin —</option>
+            <option value="klasike">Prerje Klasike – €5</option>
+            <option value="mjekra">Rregullim Mjekre – €4</option>
+            <option value="paketa">Prerje + Mjekra – €8</option>
+            <option value="rruajtje">Rruajtje Tradicionale – €5</option>
+            <option value="trajtim">Trajtim Lëkure – €7</option>
+            <option value="femije">Prerje Fëmijë – €3</option>
+            <option value="luksi">Paketa Luksi – €14</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date">Data</label>
+            <input type="date" id="date" />
+          </div>
+          <div class="form-group">
+            <label for="time">Ora</label>
+            <select id="time">
+              <option value="">— Zgjidhni orën —</option>
+              <option>09:00</option><option>09:30</option><option>10:00</option>
+              <option>10:30</option><option>11:00</option><option>11:30</option>
+              <option>12:00</option><option>12:30</option><option>13:00</option>
+              <option>14:00</option><option>14:30</option><option>15:00</option>
+              <option>15:30</option><option>16:00</option><option>16:30</option>
+              <option>17:00</option><option>17:30</option><option>18:00</option>
+              <option>18:30</option><option>19:00</option><option>19:30</option>
+              <option>20:00</option><option>20:30</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="berber">Zgjidhni Berberin (opsionale)</label>
+          <select id="berber">
+            <option value="">— Pa preferim —</option>
+            <option>Artan Krasniqi</option>
+            <option>Blerim Musliu</option>
+            <option>Liridon Berisha</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="note">Shënime (opsionale)</label>
+          <textarea id="note" placeholder="Çfarë stili dëshironi? Ndonjë kërkesë speciale?"></textarea>
+        </div>
+        <button class="btn btn-gold" style="width:100%;font-size:1rem;" onclick="submitBooking()">
+          ✅ Konfirmo Rezervimin
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ LOCATION ══════════ -->
+<section class="location" id="kontakt">
+  <div class="container">
+    <div class="location-inner">
+      <div>
+        <span class="section-label">Na Gjeni</span>
+        <h2 class="section-title">Ku Ndodhemi</h2>
+        <div class="divider"></div>
+        <p class="section-sub">Jemi në qendër të Prishtinës, lehtë të arritshëm me transport publik dhe me parkim falas.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-ico">📍</div>
+            <div>
+              <h5>Adresa</h5>
+              <p>Rr. Nënë Tereza, Nr. 42<br/>10000 Prishtinë, Kosovë</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-ico">📞</div>
+            <div>
+              <h5>Telefoni</h5>
+              <p>+383 44 123 456</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-ico">💬</div>
+            <div>
+              <h5>WhatsApp / Viber</h5>
+              <p>+383 44 123 456</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-ico">📸</div>
+            <div>
+              <h5>Instagram</h5>
+              <p>@barberajakosovo</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-ico">📘</div>
+            <div>
+              <h5>Facebook</h5>
+              <p>Barbers Kosovo Official</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="location-map">
+        <span class="map-icon">🗺️</span>
+        <p class="map-label">
+          Rr. Nënë Tereza, Nr. 42<br/>
+          Prishtinë, Kosovë<br/><br/>
+          <strong style="color:var(--gold)">Hap në Google Maps →</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="scissors" style="color:var(--gold);font-size:1.4rem">✂</span>
+          <span>Barbers <span class="gold">Kosovo</span></span>
+        </div>
+        <p>Berberëria premium në zemër të Prishtinës. Cilësi, stil dhe profesionalizëm — çdo ditë, çdo klient.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+          <a href="#" class="social-btn" aria-label="Facebook">📘</a>
+          <a href="#" class="social-btn" aria-label="TikTok">🎵</a>
+          <a href="#" class="social-btn" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shërbimet</h4>
+        <ul>
+          <li><a href="#sherbime">Prerje Klasike</a></li>
+          <li><a href="#sherbime">Rregullim Mjekre</a></li>
+          <li><a href="#sherbime">Rruajtje Tradicionale</a></li>
+          <li><a href="#sherbime">Trajtim Lëkure</a></li>
+          <li><a href="#sherbime">Prerje Fëmijë</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Navigimi</h4>
+        <ul>
+          <li><a href="#">Kryefaqja</a></li>
+          <li><a href="#ekipi">Ekipi</a></li>
+          <li><a href="#cmime">Çmimet</a></li>
+          <li><a href="#rezervo">Rezervo</a></li>
+          <li><a href="#kontakt">Kontakti</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Orari</h4>
+        <ul>
+          <li><a href="#">E Hënë – E Enjte</a></li>
+          <li><a href="#" style="color:var(--text)">09:00 – 21:00</a></li>
+          <li><a href="#">E Premte – E Shtunë</a></li>
+          <li><a href="#" style="color:var(--text)">09:00 – 22:00</a></li>
+          <li><a href="#" style="color:var(--muted)">E Diel: Mbyllur</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Barbers Kosovo. Të gjitha të drejtat e rezervuara.</p>
+      <p style="color:var(--gold)">✂ Prishtinë, Kosovë 🇽🇰</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function submitBooking() {
+    const name    = document.getElementById('name').value.trim();
+    const phone   = document.getElementById('phone').value.trim();
+    const service = document.getElementById('service').value;
+    const date    = document.getElementById('date').value;
+    const time    = document.getElementById('time').value;
+
+    if (!name || !phone || !service || !date || !time) {
+      alert('Ju lutemi plotësoni të gjitha fushat e detyrueshme!');
+      return;
+    }
+
+    alert(`✅ Rezervimi u konfirmua!\n\nEmri: ${name}\nShërbimi: ${document.getElementById('service').options[document.getElementById('service').selectedIndex].text}\nData: ${date}\nOra: ${time}\n\nDo t'ju kontaktojmë brenda pak minutash. Faleminderit!`);
+
+    ['name','phone','service','date','time','berber','note'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+  }
+
+  // Set min date to today
+  const dateInput = document.getElementById('date');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+  }
+
+  // Highlight today's row dynamically
+  const days = ['E Diel','E Hënë','E Martë','E Mërkurë','E Enjte','E Premte','E Shtunë'];
+  const todayDay = days[new Date().getDay()];
+  document.querySelectorAll('.hour-row').forEach(row => {
+    const dayEl = row.querySelector('.day');
+    if (dayEl && dayEl.textContent.startsWith(todayDay)) {
+      row.classList.add('today');
+      dayEl.textContent = todayDay + ' ← Sot';
+    } else {
+      row.classList.remove('today');
+    }
+  });
+
+  // Smooth scroll for all nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('menu-toggle').checked = false;
+      }
+    });
+  });
+</script>
+</body>
+</html>
